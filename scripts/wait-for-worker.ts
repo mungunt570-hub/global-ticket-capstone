@@ -1,3 +1,4 @@
+export {};
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:8787';
 if (!base.startsWith('http://127.0.0.1:') && !base.startsWith('http://localhost:')) {
   throw new Error('Only local Worker is allowed in CI readiness check');
