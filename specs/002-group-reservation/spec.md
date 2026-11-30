@@ -11,3 +11,9 @@ Purpose: v1.1 proposed group quantity 1–5; NOT approved, NOT active.
 
 ## Approved by / date / links
 - Pending
+
+# Group Reservation Specification
+## User Story
+As a customer,
+I want to reserve between 1 and 5 seats,
+so that I can attend an event with my friends or family.
