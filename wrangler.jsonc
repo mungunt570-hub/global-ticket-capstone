@@ -1,28 +1,30 @@
 {
-  "name": "global-ticket-capstone",
-  "main": "src/index.ts",
-  "compatibility_date": "2026-11-01",
-  "assets": {
-    "directory": "./public",
-    "binding": "ASSETS",
-    "run_worker_first": [
-      "/api/*"
-    ]
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "ticket-db",
-      "database_id": "00000000000000000000000000000000"
-    }
-  ],
-  "kv_namespaces": [
-    {
-      "binding": "APP_KV",
-      "id": "00000000000000000000000000000000"
-    }
-  ],
-  "observability": {
-    "enabled": true
-  }
+	"name": "global-ticket-capstone",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-01",
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "ticket-db",
+			"database_id": "c738af4a-d685-4c6b-bdf7-5513a12cdccd",
+			"remote": true
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "APP_KV",
+			"id": "26e14fcd7cda448a80581f75a249fda7",
+			"remote": true
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
 }

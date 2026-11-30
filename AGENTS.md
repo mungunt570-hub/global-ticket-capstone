@@ -22,3 +22,44 @@ Use the **existing OpenClaw `main` agent**; do not create a new agent. Project s
 
 ## Main-agent reporting
 Project, branch, spec, files changed, commands actually run, observed results, open risks, evidence links, next approval needed.
+
+## Project Selection
+- Use the existing OpenClaw main agent.
+- Identify the repository before each task.
+- Read the selected project's AGENTS.md.
+- Read README.md and the relevant specifications.
+- Never modify another repository without approval.
+- Never deploy or run remote migrations without approval.
+## Project Registry
+- global-ticket-capstone:
+/Users/BMung/Projects/global-ticket-capstone
+
+# Global Ticket Capstone — Agent Rules
+## Project
+Global Event Ticket Reservation System
+## Technology
+- React + TypeScript
+- Cloudflare Workers
+- D1
+- KV
+- Vitest
+- GitHub Actions
+## Required Behavior
+- Search real events
+- Reserve one seat in v1.0
+- Cancel reservations securely
+- Refresh inventory from D1
+## Engineering Rules
+- Read specifications before implementation.
+- Never commit secrets.
+- Do not modify another repository.
+- Do not deploy without approval.
+- Use Pull Requests and automated tests.
+- Record actual results in evidence/.
+- Update project Wiki after verification.
+## Source of Truth
+- specs/: approved requirements
+- client/: frontend source
+- src/: backend source
+- tests/: executable verification
+- wiki/: derived engineering knowledge

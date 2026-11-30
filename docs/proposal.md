@@ -8,3 +8,51 @@
 - Acceptance criteria and test plan:
 - Risks, mitigations, approval needed:
 - Reviewer and date:
+
+# Global Event Ticket Reservation System
+## Software Engineering Capstone Proposal
+### 1. Product Vision
+Build a reliable full-stack event ticket
+reservation application.
+### 2. Target Users
+- Event customers
+- Event administrators
+### 3. Version 1.0
+- Browse events
+- Search by title
+- Reserve one seat
+- View reservation confirmation
+- Cancel a reservation
+### 4. Version 1.1
+- Reserve 1–5 seats
+- Update the React UI
+- Update Worker validation
+- Apply a backward-compatible D1 migration
+- Preserve existing reservations
+### 5. Individual Engineering Improvement
+[Student's selected improvement]
+### 6. Testing Strategy
+- Unit testing
+- React UI testing
+- API integration testing
+- Regression testing
+- Security testing
+- Local browser acceptance testing
+### 7. Main Risks
+- Inventory inconsistency
+- Invalid inputs
+- Exposed secrets
+- Failed CI/CD
+- Schema compatibility
+### 8. Development Environment
+- React + TypeScript
+- Cloudflare Workers
+- D1 and KV
+- GitHub Actions
+- OpenClaw main agent
+- Spec Kit
+- Obsidian project Wiki
+### 9. Repository
+[Actual GitHub URL]
+### 10. OpenClaw Project Path
+[Actual local path]
