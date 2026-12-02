@@ -39,20 +39,20 @@ Open **http://127.0.0.1:8787/** and test search → select → reserve **one** s
 ```bash
 # Export exactly the ADMIN_TOKEN used in .dev.vars to THIS shell (do not paste it into Git).
 export ADMIN_TOKEN='your-actual-local-value'
-export BASE_URL=http://127.0.0.1:8787
+export TEST_BASE_URL=http://127.0.0.1:8787
 npm run test:integration
 npm run test:regression
 npm run test:concurrency
 npm run test:security
 ```
 
-Never run write-test projects against production. `tests/helpers/http.ts` blocks non-local creation of test events; production smoke has **GET requests only** and requires an explicitly provided HTTPS `BASE_URL`.
+Never run write-test projects against production. `tests/helpers/http.ts` blocks non-local creation of test events and reads `TEST_BASE_URL`; production smoke has **GET requests only** and separately requires an explicitly provided HTTPS `BASE_URL`.
 
 ## API endpoints (v1.0)
 
 | Method | Path | Expected status / shape |
 |---|---|---|
-| GET | `/api/health` | 200 `{status:'ok', version:'1.0.0'}` |
+| GET | `/api/health` | 200 `{status:'ok', version:'1.1.0'}` |
 | GET | `/api/events` | 200 `{events:[{id,title,startsAt,remainingSeats}]}` |
 | GET | `/api/events/:id` | 200 event, 404 unknown |
 | GET | `/api/config` | 200 public config and announcement (KV) |

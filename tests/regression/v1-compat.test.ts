@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { api, newTestEvent, reservation } from '../helpers/http';
 describe('v1.0 contract regression', () => {
+  it('reports the v1.1 health version', async () => {
+    const health = await api('/api/health');
+    expect(health.status).toBe(200);
+    expect(health.body).toEqual({ status: 'ok', version: '1.1.0' });
+  });
   it('keeps seatCount=1 in v1.0 receipt and preserves GET event shape', async () => {
     const id = await newTestEvent(2);
     const result = await api('/api/reservations', reservation(id, 1));

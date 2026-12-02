@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { api, newTestEvent, reservation } from '../helpers/http';
-describe('v1.0 Worker + local D1/KV integration', () => {
+describe('v1.1 Worker + local D1/KV integration', () => {
   it('reads events, detail, and KV configuration', async () => {
     const listed = await api('/api/events');
     expect(listed.status).toBe(200);
@@ -27,9 +27,28 @@ describe('v1.0 Worker + local D1/KV integration', () => {
     expect(cancel.status).toBe(200);
     expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(2);
   });
+  it.each([3, 5])('reserves and cancels %s seats exactly', async (seatCount) => {
+    const id = await newTestEvent(seatCount + 1);
+    const reserve = await api('/api/reservations', reservation(id, seatCount));
+    expect(reserve.status).toBe(201);
+    expect(reserve.body.seatCount).toBe(seatCount);
+    expect(reserve.body.cancelToken).toMatch(/^[0-9a-f]{32}$/);
+    expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(1);
+    const path = `/api/reservations/${reserve.body.reservationId}/cancel`;
+    const wrong = await api(path, {
+      method: 'POST', body: JSON.stringify({ cancelToken: '0'.repeat(32) }),
+    });
+    expect(wrong.status).toBe(404);
+    expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(1);
+    const cancel = { method: 'POST', body: JSON.stringify({ cancelToken: reserve.body.cancelToken }) };
+    expect((await api(path, cancel)).status).toBe(200);
+    expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(seatCount + 1);
+    expect((await api(path, cancel)).status).toBe(404);
+    expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(seatCount + 1);
+  });
   it('enforces invalid input, unknown events and sold-out response', async () => {
     const id = await newTestEvent(1);
-    expect((await api('/api/reservations', reservation(id, 3))).status).toBe(400);
+    expect((await api('/api/reservations', reservation(id, 6))).status).toBe(400);
     expect((await api('/api/reservations', reservation('nonexistent'))).status).toBe(404);
     expect((await api('/api/reservations', reservation(id))).status).toBe(201);
     expect((await api('/api/reservations', reservation(id))).status).toBe(409);
