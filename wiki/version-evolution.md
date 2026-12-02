@@ -4,7 +4,7 @@
 
 Version 1.1 is implemented on `feature/v1.1-group-reservation` and approved for implementation and local verification. Production release remains separately approval-gated.
 
-- Instructor approval was confirmed by the project owner on 2026-12-02; no instructor name or external approval reference was supplied.
+- Prof. Junho (course instructor) approved CHG-001 in person on 2026-12-02.
 - `docs/change-request-CHG-001.md` and `specs/002-group-reservation/spec.md` record that approval scope.
 - No remote migration or deployment is authorized or evidenced.
 - Local evidence does not authorize production release.
@@ -90,11 +90,10 @@ Rolling application code back to v1.0 after group reservations exist is unsafe: 
 
 ## Remaining risks before approval/release
 
-1. The instructor name/external approval reference is not recorded; approval is based on the project owner's confirmation.
-2. Production migration/deployment approval, CI, and remote read-only smoke evidence remain absent.
-3. Rolling only the Worker back to v1.0 after group reservations exist remains unsafe.
-4. The client receipt fallback can hide a missing `seatCount` response field, although integration now requires the field.
-5. The repeatable migration test exercises the production cancellation SQL text; future service SQL changes must keep the test synchronized.
+1. Production migration/deployment approval, CI, and remote read-only smoke evidence remain absent.
+2. Rolling only the Worker back to v1.0 after group reservations exist remains unsafe.
+3. The client receipt fallback can hide a missing `seatCount` response field, although integration now requires the field.
+4. The repeatable migration test exercises the production cancellation SQL text; future service SQL changes must keep the test synchronized.
 
 ## Provenance
 

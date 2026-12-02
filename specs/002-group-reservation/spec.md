@@ -10,7 +10,7 @@ Purpose: v1.1 group quantity 1–5. Production migration and deployment remain s
 - All deployment operations require independent review and recorded evidence.
 
 ## Approved by / date / links
-- Instructor approval confirmed by the project owner / 2026-12-02 / external approval reference not provided
+- Prof. Junho (course instructor) / 2026-12-02 / approved in person
 
 # Group Reservation Specification
 ## User Story

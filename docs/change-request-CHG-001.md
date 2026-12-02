@@ -4,7 +4,7 @@ Problem: v1.0 accepts exactly one seat. Propose 1–5 seat bookings in React and
 Impacted: client/App.tsx, src/validation.ts, src/services/reservations.ts, migrations/0002, unit/UI/API/regression/concurrency/security tests, CI, rollback.
 Acceptance: atomic inventory decrement; restore exact purchased count; legacy rows default `seat_count=1`.
 Decision: **APPROVED FOR IMPLEMENTATION AND LOCAL VERIFICATION**.
-Approval record: instructor approval confirmed by the project owner on 2026-12-02; external approval reference not provided.
+Approval record: approved in person by Prof. Junho (course instructor) on 2026-12-02.
 Feature branch: `feature/v1.1-group-reservation`. Production migration and deployment remain NOT authorized.
 # CHG-001 — Support Group Reservations
 ## 1. Current Behavior
@@ -47,6 +47,7 @@ and be treated as one-seat reservations.
 functionality continue working.
 ## 8. Approval
 Status: Approved for implementation and local verification
-Reviewer: Instructor approval confirmed by project owner (name/reference not provided)
+Reviewer: Prof. Junho (course instructor)
 Approval Date: 2026-12-02
+Approval Record: In person
 Production migration and deployment require separate explicit approval.
