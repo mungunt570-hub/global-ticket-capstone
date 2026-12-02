@@ -1,0 +1,5 @@
+﻿
+> global-ticket-capstone@1.1.0 test:migration
+> tsx scripts/test-migration-v11.ts
+
+PASS: v1.0 row migrated with seat_count=1 and restored exactly one seat.
