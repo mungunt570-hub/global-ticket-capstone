@@ -1,8 +1,8 @@
 # Specification — 002-group-reservation
 
-**Status:** DRAFT; human approval and real test evidence are not implied.
+**Status:** APPROVED for implementation and local verification on 2026-12-02.
 
-Purpose: v1.1 proposed group quantity 1–5; NOT approved, NOT active.
+Purpose: v1.1 group quantity 1–5. Production migration and deployment remain separately approval-gated.
 
 ## Required acceptance criteria
 - Specification, API contract, and observed code/test response must agree.
@@ -10,4 +10,10 @@ Purpose: v1.1 proposed group quantity 1–5; NOT approved, NOT active.
 - All deployment operations require independent review and recorded evidence.
 
 ## Approved by / date / links
-- Pending
+- Prof. Junho (course instructor) / 2026-12-02 / approved in person
+
+# Group Reservation Specification
+## User Story
+As a customer,
+I want to reserve between 1 and 5 seats,
+so that I can attend an event with my friends or family.

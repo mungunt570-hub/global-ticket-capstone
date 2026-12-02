@@ -1,9 +1,9 @@
 {
   "name": "global-ticket-capstone",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "React + TypeScript and Cloudflare Workers/D1/KV v1.0 classroom starter",
+  "description": "React + TypeScript and Cloudflare Workers/D1/KV ticket reservation capstone",
   "scripts": {
     "build:client": "esbuild client/main.tsx --bundle --jsx=automatic --format=esm --target=es2022 --minify --outfile=public/assets/app.js",
     "build": "npm run build:client",
@@ -18,6 +18,7 @@
     "test:regression": "vitest run --project regression",
     "test:concurrency": "vitest run --project concurrency",
     "test:security": "vitest run --project security",
+    "test:migration": "tsx scripts/test-migration-v11.ts",
     "smoke": "vitest run --project smoke",
     "db:local": "wrangler d1 migrations apply ticket-db --local",
     "db:remote": "wrangler d1 migrations apply ticket-db --remote",
