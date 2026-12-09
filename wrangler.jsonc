@@ -14,14 +14,14 @@
 			"binding": "DB",
 			"database_name": "ticket-db",
 			"database_id": "c738af4a-d685-4c6b-bdf7-5513a12cdccd",
-			"remote": true
+			"remote": false
 		}
 	],
 	"kv_namespaces": [
 		{
 			"binding": "APP_KV",
 			"id": "26e14fcd7cda448a80581f75a249fda7",
-			"remote": true
+			"remote": false
 		}
 	],
 	"observability": {

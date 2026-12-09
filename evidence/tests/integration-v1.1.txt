@@ -1,0 +1,70 @@
+﻿
+> global-ticket-capstone@1.0.0 test:integration
+> vitest run --project integration
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/BMung/Projects/global-ticket-capstone[39m
+
+ [31mΓ¥»[39m [30m[45m integration [49m[39m tests/integration/api.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 14[2mms[22m[39m
+[31m   [31m├ù[31m v1.0 Worker + local D1/KV integration[2m > [22mreads events, detail, and KV configuration[39m[32m 11[2mms[22m[39m
+[31m     ΓåÆ Failed to parse URL from //api/events[39m
+[31m   [31m├ù[31m v1.0 Worker + local D1/KV integration[2m > [22mreserves and cancels exactly one seat with real local D1[39m[32m 1[2mms[22m[39m
+[31m     ΓåÆ Write tests must run against localhost ONLY[39m
+[31m   [31m├ù[31m v1.0 Worker + local D1/KV integration[2m > [22menforces invalid input, unknown events and sold-out response[39m[32m 1[2mms[22m[39m
+[31m     ΓåÆ Write tests must run against localhost ONLY[39m
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m[1m[41m Failed Tests 3 [49m[22m[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/api.test.ts[2m > [22mv1.0 Worker + 
+local D1/KV integration[2m > [22mreads events, detail, and KV configuration
+[31m[1mTypeError[22m: Failed to parse URL from //api/events[39m
+[31m[1mCaused by: TypeError[22m: Invalid URL[39m
+[36m [2mΓ¥»[22m api tests/helpers/http.ts:[2m9:21[22m[39m
+[90m [2mΓ¥»[22m tests/integration/api.test.ts:[2m5:26[22m[39m
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_INVALID_URL', input: '//api/events' }[39m
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/3]ΓÄ»[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/api.test.ts[2m > [22mv1.0 Worker + 
+local D1/KV integration[2m > [22mreserves and cancels exactly one seat with real local D1
+[31m[1mError[22m: Write tests must run against localhost ONLY[39m
+[36m [2mΓ¥»[22m newTestEvent tests/helpers/http.ts:[2m21:11[22m[39m
+    [90m 19| [39m  if (!ADMIN_TOKEN) throw new Error('ADMIN_TOKEN must be provided for ΓÇª
+    [90m 20| [39m  if (!BASE_URL.startsWith('http://127.0.0.1:') && !BASE_URL.startsWitΓÇª
+    [90m 21| [39m    [35mthrow[39m [35mnew[39m [33mError[39m([32m'Write tests must run against localhost 
+ONLY'[39m)[33m;[39m
+    [90m   | [39m          [31m^[39m
+    [90m 22| [39m  }
+    [90m 23| [39m  const result = await api('/api/admin/events', { method: 'POST', headΓÇª
+[90m [2mΓ¥»[22m tests/integration/api.test.ts:[2m18:22[22m[39m
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/3]ΓÄ»[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[45m integration [49m[39m tests/integration/api.test.ts[2m > [22mv1.0 Worker + 
+local D1/KV integration[2m > [22menforces invalid input, unknown events and sold-out response
+[31m[1mError[22m: Write tests must run against localhost ONLY[39m
+[36m [2mΓ¥»[22m newTestEvent tests/helpers/http.ts:[2m21:11[22m[39m
+    [90m 19| [39m  if (!ADMIN_TOKEN) throw new Error('ADMIN_TOKEN must be provided for ΓÇª
+    [90m 20| [39m  if (!BASE_URL.startsWith('http://127.0.0.1:') && !BASE_URL.startsWitΓÇª
+    [90m 21| [39m    [35mthrow[39m [35mnew[39m [33mError[39m([32m'Write tests must run against localhost 
+ONLY'[39m)[33m;[39m
+    [90m   | [39m          [31m^[39m
+    [90m 22| [39m  }
+    [90m 23| [39m  const result = await api('/api/admin/events', { method: 'POST', headΓÇª
+[90m [2mΓ¥»[22m tests/integration/api.test.ts:[2m31:22[22m[39m
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/3]ΓÄ»[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m   Start at [22m 10:48:49
+[2m   Duration [22m 785ms[2m (transform 95ms, setup 0ms, collect 117ms, tests 14ms, environment 0ms, prepare 188ms)[22m
+

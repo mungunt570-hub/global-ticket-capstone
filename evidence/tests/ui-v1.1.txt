@@ -1,0 +1,22 @@
+﻿
+> global-ticket-capstone@1.1.0 test:ui
+> vitest run --project ui
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/BMung/Projects/global-ticket-capstone[39m
+
+ [32mΓ£ô[39m [30m[45m ui [49m[39m tests/ui/App.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 4448[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m v1.1 React browser[2m > [22mdoes case-insensitive search and selects event [33m 336[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m v1.1 React browser[2m > [22mreserves one seat and cancels with the private code [33m 594[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m v1.1 React browser[2m > [22mreserves 3 seats [33m 612[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m v1.1 React browser[2m > [22mreserves 5 seats [33m 629[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m v1.1 React browser[2m > [22mrejects invalid quantity 0 [33m 481[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m v1.1 React browser[2m > [22mrejects invalid quantity 6 [33m 627[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m v1.1 React browser[2m > [22mrejects invalid quantity 2.5 [33m 611[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m v1.1 React browser[2m > [22mshows 409 without inventing a successful booking [33m 513[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 15:43:00
+[2m   Duration [22m 6.64s[2m (transform 141ms, setup 0ms, collect 592ms, tests 4.45s, environment 1.03s, prepare 169ms)[22m
+

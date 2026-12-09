@@ -20,7 +20,7 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.resetAllMocks(); });
 
-describe('v1.0 React browser', () => {
+describe('v1.1 React browser', () => {
   it('does case-insensitive search and selects event', async () => {
     expect(filterEvents(fixtures, ' CON ')[0].id).toBe('evt-1');
     const u = userEvent.setup(); render(<App />);
@@ -53,14 +53,30 @@ describe('v1.0 React browser', () => {
     await waitFor(() => expect(screen.queryByLabelText('Reservation confirmation')).toBeNull());
     expect(vi.mocked(getEvents).mock.calls.length).toBeGreaterThanOrEqual(3);
   });
-  it('rejects quantity 3 at v1.0 boundary', async () => {
+  it.each([3, 5])('reserves %s seats', async (quantity) => {
+    const u = userEvent.setup();
+    vi.mocked(createReservation).mockResolvedValue({
+      reservationId: `r-${quantity}`, cancelToken: 'private', seatCount: quantity,
+    });
+    render(<App />);
+    await u.click(await screen.findByRole('button', { name: /Concert/ }));
+    await u.type(screen.getByLabelText('Email'), 'student@example.com');
+    await u.clear(screen.getByLabelText(/Number of seats/));
+    await u.type(screen.getByLabelText(/Number of seats/), String(quantity));
+    await u.click(screen.getByRole('button', { name: /^Reserve$/ }));
+    await waitFor(() => expect(createReservation).toHaveBeenCalledWith({
+      eventId: 'evt-1', email: 'student@example.com', seatCount: quantity,
+    }));
+    expect((await screen.findByLabelText('Reservation confirmation')).textContent)
+      .toContain(`Reserved ${quantity} seat(s)`);
+  });
+  it.each(['0', '6', '2.5'])('rejects invalid quantity %s', async (quantity) => {
     const u = userEvent.setup(); render(<App />);
     await u.click(await screen.findByRole('button', { name: /Concert/ }));
     await u.type(screen.getByLabelText('Email'), 'student@example.com');
     await u.clear(screen.getByLabelText(/Number of seats/));
-    await u.type(screen.getByLabelText(/Number of seats/), '3');
-    // Browser-native min/max constraints may prevent submit before the handler runs.
-    expect((screen.getByLabelText(/Number of seats/) as HTMLInputElement).validity.rangeOverflow).toBe(true);
+    await u.type(screen.getByLabelText(/Number of seats/), quantity);
+    await u.click(screen.getByRole('button', { name: /^Reserve$/ }));
     expect(createReservation).not.toHaveBeenCalled();
   });
   it('shows 409 without inventing a successful booking', async () => {

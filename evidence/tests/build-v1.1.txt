@@ -1,0 +1,18 @@
+﻿
+> global-ticket-capstone@1.1.0 build
+> npm run build:client
+
+
+> global-ticket-capstone@1.1.0 build:client
+> esbuild client/main.tsx --bundle --jsx=automatic --format=esm --target=es2022 --minify --outfile=public/assets/app.js
+
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  public\assets\app.js  225.1kb
+
+ΓÜí Done in 70ms

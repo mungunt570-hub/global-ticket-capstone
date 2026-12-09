@@ -1,0 +1,41 @@
+﻿
+> global-ticket-capstone@1.1.0 smoke
+> vitest run --project smoke
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/BMung/Projects/global-ticket-capstone[39m
+
+ [31mΓ¥»[39m [30m[46m smoke [49m[39m tests/smoke/smoke.test.ts [2m([22m[2m6 tests[22m[2m | [22m[33m6 skipped[39m[2m)[22m[32m 4[2mms[22m[39m
+   [2m[90mΓåô[39m[22m production smoke (read-only)[2m > [22mGET /api/health returns 200
+   [2m[90mΓåô[39m[22m production smoke (read-only)[2m > [22mGET /api/events returns JSON
+   [2m[90mΓåô[39m[22m production smoke (read-only)[2m > [22mGET /api/config returns JSON
+   [2m[90mΓåô[39m[22m production smoke (read-only)[2m > [22mGET / returns the React root
+   [2m[90mΓåô[39m[22m production smoke (read-only)[2m > [22mGET /styles.css returns CSS
+   [2m[90mΓåô[39m[22m production smoke (read-only)[2m > [22mGET /assets/app.js returns JavaScript
+node.exe : 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m[1m[41m Failed Suites 1 [49m[22m[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m
+
+[41m[1m FAIL [22m[49m [30m[46m smoke [49m[39m tests/smoke/smoke.test.ts[2m > [22mproduction smoke (read-only)
+[31m[1mError[22m: Set TEST_BASE_URL to the deployed HTTPS URL (never localhost).[39m
+[36m [2mΓ¥»[22m tests/smoke/smoke.test.ts:[2m13:13[22m[39m
+    [90m 11| [39m  [34mbeforeAll[39m(() [33m=>[39m {
+    [90m 12| [39m    if (!/^https:\/\//.test(BASE_URL) || /localhost|127\.0\.0\.1/.testΓÇª
+    [90m 13| [39m      throw new Error('Set TEST_BASE_URL to the deployed HTTPS URL (neΓÇª
+    [90m   | [39m            [31m^[39m
+    [90m 14| [39m    }
+    [90m 15| [39m  })[33m;[39m
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [33m6 skipped[39m[90m (6)[39m
+[2m   Start at [22m 08:44:28
+[2m   Duration [22m 473ms[2m (transform 34ms, setup 0ms, collect 32ms, tests 4ms, environment 0ms, prepare 147ms)[22m
+

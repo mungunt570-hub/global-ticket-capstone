@@ -8,9 +8,9 @@ describe('local security: admin and cancellation credentials', () => {
       method: 'POST', headers: { Authorization: 'Bearer totally-wrong' }, body: input,
     })).status).toBe(401);
   });
-  it('wrong or reused cancellation code returns 404 and never restores twice', async () => {
-    const id = await newTestEvent(1);
-    const booked = await api('/api/reservations', reservation(id));
+  it('wrong or reused cancellation code returns 404 and never restores group seats twice', async () => {
+    const id = await newTestEvent(3);
+    const booked = await api('/api/reservations', reservation(id, 3));
     expect(booked.status).toBe(201);
     const path = `/api/reservations/${booked.body.reservationId}/cancel`;
     const bad = await api(path, { method: 'POST', body: JSON.stringify({ cancelToken: '0'.repeat(32) }) });
@@ -19,6 +19,6 @@ describe('local security: admin and cancellation credentials', () => {
     const good = { method: 'POST', body: JSON.stringify({ cancelToken: booked.body.cancelToken }) };
     expect((await api(path, good)).status).toBe(200);
     expect((await api(path, good)).status).toBe(404);
-    expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(1);
+    expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(3);
   });
 });

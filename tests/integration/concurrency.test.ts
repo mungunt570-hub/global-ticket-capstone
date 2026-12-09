@@ -10,4 +10,13 @@ describe('local D1 concurrency', () => {
     expect([one.status, two.status].sort()).toEqual([201, 409]);
     expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(0);
   });
+  it('allows only one competing three-seat reservation at capacity five', async () => {
+    const id = await newTestEvent(5);
+    const [one, two] = await Promise.all([
+      api('/api/reservations', reservation(id, 3)),
+      api('/api/reservations', reservation(id, 3)),
+    ]);
+    expect([one.status, two.status].sort()).toEqual([201, 409]);
+    expect((await api(`/api/events/${id}`)).body.remainingSeats).toBe(2);
+  });
 });

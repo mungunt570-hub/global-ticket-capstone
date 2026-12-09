@@ -1,0 +1,44 @@
+﻿
+> global-ticket-capstone@1.1.0 typecheck
+> npm run generate-types && tsc -p tsconfig.json && tsc -p client/tsconfig.json && tsc -p tests/tsconfig.json
+
+
+> global-ticket-capstone@1.1.0 generate-types
+> wrangler types
+
+
+ Γ¢à∩╕Å wrangler 4.168.0 (update available 4.170.0)
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Generating project types...
+
+interface __BaseEnv_Env {
+	APP_KV: KVNamespace;
+	DB: D1Database;
+	ASSETS: Fetcher;
+	ADMIN_TOKEN: string;
+}
+declare namespace Cloudflare {
+	interface GlobalProps {
+		mainModule: typeof import("./src/index");
+	}
+	interface Env extends __BaseEnv_Env {}
+}
+interface Env extends __BaseEnv_Env {}
+type StringifyValues<EnvType extends Record<string, unknown>> = {
+	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
+};
+declare namespace NodeJS {
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "ADMIN_TOKEN">> {}
+}
+
+Generating runtime types...
+
+Runtime types generated.
+
+
+Γ£¿ Types written to worker-configuration.d.ts
+
+≡ƒôû Read about runtime types
+https://developers.cloudflare.com/workers/languages/typescript/#generate-types
+≡ƒôú Remember to rerun 'wrangler types' after you change your wrangler.jsonc file.
+

@@ -29,7 +29,7 @@ function respondMethod(): Response { return fail('Method not allowed', 405); }
 async function route(request: Request, env: AppEnv): Promise<Response> {
   const { pathname } = new URL(request.url);
   const method = request.method.toUpperCase();
-  if (pathname === '/api/health') return method === 'GET' ? json({ status: 'ok', version: '1.0.0' }) : respondMethod();
+  if (pathname === '/api/health') return method === 'GET' ? json({ status: 'ok', version: '1.1.0' }) : respondMethod();
   if (pathname === '/api/events') {
     return method === 'GET' ? json({ events: await listEvents(env) }) : respondMethod();
   }
@@ -59,7 +59,8 @@ async function route(request: Request, env: AppEnv): Promise<Response> {
     const cancelToken = newCancelToken();
     const id = `res-${crypto.randomUUID()}`;
     const outcome = await reserveOne(env, {
-      id, eventId: body.eventId, email, cancelTokenHash: await hashCancelToken(cancelToken),
+      id, eventId: body.eventId, email, seatCount,
+      cancelTokenHash: await hashCancelToken(cancelToken),
     });
     if (outcome === 'not_found') return fail('Event not found', 404);
     if (outcome === 'sold_out') return fail('Not enough seats available', 409);
