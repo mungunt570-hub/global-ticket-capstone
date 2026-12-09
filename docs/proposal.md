@@ -30,7 +30,8 @@ reservation application.
 - Apply a backward-compatible D1 migration
 - Preserve existing reservations
 ### 5. Individual Engineering Improvement
-[Student's selected improvement]
+Announcement banner with explicit states and accessibility (CHG-002).
+Today a failed /api/config request is silently ignored and looks identical to "no announcement", the banner has no semantic structure, and it has no tests. The improvement adds separate loading, announcement, default and unavailable states, a labelled region with a live status text, and tests for each state. Selected: 2026-12-09. 
 ### 6. Testing Strategy
 - Unit testing
 - React UI testing

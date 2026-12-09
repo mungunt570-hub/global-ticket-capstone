@@ -47,7 +47,3 @@ and be treated as one-seat reservations.
 functionality continue working.
 ## 8. Approval
 Status: Approved for implementation and local verification
-Reviewer: Prof. Junho (course instructor)
-Approval Date: 2026-12-02
-Approval Record: In person
-Production migration and deployment require separate explicit approval.
