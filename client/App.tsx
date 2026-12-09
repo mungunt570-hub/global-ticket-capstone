@@ -6,6 +6,8 @@ import {
   getAnnouncement, getEvents,
 } from './api';
 import type { EventView, ReservationReceipt } from './api';
+import { Announcement } from './components/Announcement';
+import type { AnnouncementState } from './components/Announcement';
 import { filterEvents } from './search';
 
 const MAX_SEATS = 5; // Approved v1.1 group-reservation limit.
@@ -39,7 +41,10 @@ export function App() {
   const [cancelId, setCancelId] = useState('');
   const [cancelToken, setCancelToken] = useState('');
   const [receipt, setReceipt] = useState<ReservationReceipt | null>(null);
-  const [announcement, setAnnouncement] = useState<string | null>(null);
+  const [announcement, setAnnouncement] = useState<{
+    state: AnnouncementState;
+    message?: string | null;
+  }>({ state: 'loading' });
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<Status>({
@@ -67,8 +72,8 @@ export function App() {
       .then(() => setStatus({ message: 'Ready to search.', error: false }))
       .catch(error => setStatus({ message: friendlyError(error, 'load'), error: true }));
     void getAnnouncement()
-      .then(setAnnouncement)
-      .catch(() => setAnnouncement(null)); // optional KV text
+      .then(message => setAnnouncement({ state: 'ready', message }))
+      .catch(() => setAnnouncement({ state: 'unavailable' }));
   }, [refreshEvents]);
 
   async function handleReserve(e: FormEvent<HTMLFormElement>) {
@@ -154,9 +159,7 @@ export function App() {
       <header>
         <h1>Global Event Tickets</h1>
         <p>Find an event, reserve seats, and cancel securely.</p>
-        <p aria-label="Announcement">
-          {announcement ?? 'Welcome to Global Event Tickets.'}
-        </p>
+        <Announcement state={announcement.state} announcement={announcement.message} />
       </header>
 
       <section aria-labelledby="find-title">

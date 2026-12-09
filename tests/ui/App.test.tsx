@@ -88,4 +88,24 @@ describe('v1.1 React browser', () => {
     expect(await screen.findByText('Not enough seats are available.')).toBeTruthy();
     expect(screen.queryByLabelText('Reservation confirmation')).toBeNull();
   });
+  it('keeps events and reservation working when announcement loading fails', async () => {
+    const u = userEvent.setup();
+    vi.mocked(getAnnouncement).mockRejectedValue(new ApiError(503, 'Unavailable'));
+    vi.mocked(createReservation).mockResolvedValue({
+      reservationId: 'r-fallback', cancelToken: 'private', seatCount: 1,
+    });
+    render(<App />);
+
+    expect(await screen.findByText('Announcements are temporarily unavailable.')).toBeTruthy();
+    await u.click(await screen.findByRole('button', { name: /Concert/ }));
+    expect(screen.getByLabelText('Email')).toBeTruthy();
+    expect(screen.getByLabelText(/Number of seats/)).toBeTruthy();
+    await u.type(screen.getByLabelText('Email'), 'student@example.com');
+    await u.click(screen.getByRole('button', { name: /^Reserve$/ }));
+
+    await waitFor(() => expect(createReservation).toHaveBeenCalledWith({
+      eventId: 'evt-1', email: 'student@example.com', seatCount: 1,
+    }));
+    expect(await screen.findByLabelText('Reservation confirmation')).toBeTruthy();
+  });
 });

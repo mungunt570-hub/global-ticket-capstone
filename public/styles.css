@@ -14,6 +14,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid #e39b24; }
 .event-button[aria-pressed="true"] { background: #cfdef3; }
 .status[data-kind="error"] { color: #a02020; }
 .private-code { overflow-wrap: anywhere; }
+.announcement { background: #eaf2fb; border-color: #345f8d; }
+.announcement h2 { margin-top: 0; }
+.announcement p { margin-bottom: 0; }
+.announcement--unavailable { background: #fff4e5; border-color: #8a5200; color: #6b3e00; }
 @media (max-width: 520px) {
   .container { width: 96%; }
   section { padding: .8rem; }
